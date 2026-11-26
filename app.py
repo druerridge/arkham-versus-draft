@@ -1517,7 +1517,10 @@ def group_packs_by_cycle(packs_data):
                 cycle_name = "Return to..."
             # Special case for cycle_position 60 (Starter Decks)
             elif cycle_pos == 60:
-                cycle_name = "Starter Decks"
+                cycle_name = "Starter Decks (2020)"
+            # Special case for cycle_position 61 (2026 Starter Decks)
+            elif cycle_pos == 61:
+                cycle_name = "Starter Decks (2026)"
             # Special case for cycle_position 70 (Side Stories)
             elif cycle_pos == 70:
                 cycle_name = "Side Stories"
@@ -1539,8 +1542,9 @@ def group_packs_by_cycle(packs_data):
             }
         cycles[cycle_pos]['packs'].append(pack['name'])
     
-    # Convert to sorted list
-    return [{'cycle_position': pos, **data} for pos, data in sorted(cycles.items())]
+    # Convert to sorted list, with Core Set (2026) (cycle_position 12) at the front
+    ordered = sorted(cycles.items(), key=lambda item: (item[0] != 12, item[0]))
+    return [{'cycle_position': pos, **data} for pos, data in ordered]
 
 def get_arkham_sets():
     """Get Arkham Horror sets, either from cache or API."""
@@ -1569,6 +1573,14 @@ def index():
 @app.route('/deck-exporter')
 def deck_exporter():
     return render_template('deck_exporter.html')
+
+@app.route('/irl', strict_slashes=False)
+def irl():
+    """Serve the in-person team draft rules as a phone-friendly PDF."""
+    from flask import send_from_directory
+    return send_from_directory('static', 'arkham-team-draft-irl.pdf',
+                               mimetype='application/pdf',
+                               download_name='arkham-team-draft-irl.pdf')
 
 @app.route('/sitemap.xml')
 def sitemap():
