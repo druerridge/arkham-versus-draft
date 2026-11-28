@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+@page { size: 1080px 1920px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page > * { flex: none; }
+.page { width: 1080px; height: 1920px; padding: 120px 96px 96px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; break-after: page; }
+.light { background: #EFE9DC; color: #1B2A26; }
+.dark { background: #10201C; color: #EFE9DC; }
+.eyebrow { font-size: 30px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+.light .eyebrow { color: #7A5C14; }
+.dark .eyebrow { color: #C9A54A; }
+h2 { font-family: 'Crimson Text', Georgia, serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.02; margin-top: 18px; }
+.light h2 { font-size: 96px; color: #1B2A26; }
+.dark h2 { font-size: 84px; color: #EFE9DC; }
+
+/* ---------- deckbuilding ---------- */
+.warn { display: flex; align-items: center; gap: 12px; margin-top: 44px; color: #9A3A26; font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.warn i { width: 30px; height: 18px; border: 3px solid #9A3A26; border-radius: 6px; flex: none; }
+.inv { position: relative; height: 400px; margin-top: 14px; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.inv img { display: block; width: 100%; }
+.inv::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(rgba(239,233,220,0), rgba(239,233,220,.9)); }
+.ring { position: absolute; left: 306px; top: 160px; width: 560px; height: 112px; border: 4px solid #B23A26; border-radius: 22px; }
+.rule { margin-top: 24px; background: #F3E4BE; border-left: 8px solid #7A5C14; padding: 20px 28px; }
+.rule2 { margin-top: 12px; }
+.rule .strong { font-size: 27px; letter-spacing: -0.01em; font-weight: 600; color: #1B2A26; line-height: 1.3; }
+.rule .small { font-size: 24px; color: #3C4A45; margin-top: 4px; line-height: 1.3; }
+
+.eq-title { margin-top: 52px; font-size: 26px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: #7A5C14; }
+.eq { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 22px; }
+.term { width: 186px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.card { position: relative; width: 168px; height: 236px; }
+.card img { width: 168px; height: 236px; object-fit: cover; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.25); position: relative; }
+.stack::before, .stack::after { content: ""; position: absolute; width: 168px; height: 236px; border-radius: 9px; background: #1F3A5C; border: 2px solid #0E1E33; }
+.stack::before { left: 12px; top: -12px; }
+.stack::after { left: 6px; top: -6px; }
+.stack img { z-index: 1; }
+.badge { position: absolute; right: -14px; bottom: -14px; z-index: 2; background: #7A5C14; color: #FBF8F1; font-family: 'Crimson Text', serif; font-weight: 700; font-size: 34px; line-height: 1; padding: 8px 12px; border-radius: 10px; }
+.num { font-family: 'Crimson Text', Georgia, serif; font-weight: 700; font-size: 72px; line-height: 1; color: #7A5C14; margin-top: 22px; }
+.lbl { font-size: 22px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1B2A26; line-height: 1.2; margin-top: 8px; }
+.sub { font-size: 21px; color: #3C4A45; margin-top: 4px; line-height: 1.25; }
+.op { font-family: 'Crimson Text', serif; font-weight: 700; font-size: 60px; color: #7A5C14; width: 28px; text-align: center; margin-top: 82px; }
+.total { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 30px; background: #1B2A26; color: #EFE9DC; border-radius: 16px; padding: 18px 32px; }
+.total .eqs { font-family: 'Crimson Text', serif; font-weight: 700; font-size: 72px; color: #C9A54A; line-height: 1; }
+.total .big { font-family: 'Crimson Text', serif; font-weight: 700; font-size: 110px; line-height: 1; color: #C9A54A; }
+.total .what { font-family: 'Crimson Text', serif; font-weight: 600; font-size: 54px; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; }
+.total .what sup { font-size: 40px; color: #C9A54A; }
+.foot { margin-top: 18px; font-size: 21px; line-height: 1.35; color: #3C4A45; }
+.foot b { color: #1B2A26; font-weight: 600; }
+
+/* ---------- play ---------- */
+.subt { font-family: 'Crimson Text', serif; font-style: italic; font-size: 52px; color: #C9A54A; margin-top: 2px; }
+.easy { margin-top: 40px; display: flex; align-items: baseline; justify-content: center; gap: 24px; background: #C9A54A; color: #10201C; border-radius: 16px; padding: 26px 34px; }
+.easy .k { font-size: 34px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.2; }
+.easy .v { font-family: 'Crimson Text', serif; font-weight: 600; font-size: 72px; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; }
+.easy .v b { font-weight: 700; }
+.easy .d { font-size: 28px; line-height: 1.3; font-weight: 600; color: #2A2410; border-left: 3px solid rgba(16,32,28,.35); padding-left: 24px; }
+.lane { display: flex; flex-direction: column; align-items: center; margin-top: 52px; }
+.stage { width: 100%; border: 2px solid #C9A54A; border-radius: 14px; background: #1C3530; text-align: center; padding: 36px 20px 34px; }
+.stage .t { font-family: 'Crimson Text', serif; font-weight: 600; font-size: 56px; line-height: 1.05; letter-spacing: 0.03em; }
+.stage .s { font-style: italic; font-size: 34px; color: #CFC8B6; margin-top: 4px; }
+.stage.skip { background: transparent; border: 2px dashed #CFC8B6; color: #CFC8B6; padding: 30px; }
+.tri { width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 26px solid #C9A54A; margin: 22px 0; }
+.note { font-size: 40px; line-height: 1.4; color: #CFC8B6; margin-top: 48px; }
+.app { margin-top: 48px; border: 2px solid #C9A54A; border-radius: 16px; background: #1C3530; padding: 26px 30px; }
+.app .h { font-size: 38px; font-weight: 600; line-height: 1.35; color: #EFE9DC; }
+.app .h b { color: #C9A54A; font-weight: 700; }
+.stores { display: flex; gap: 18px; margin-top: 20px; }
+.store { text-decoration: none; flex: 1; background: #EFE9DC; color: #10201C; border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 18px; }
+.phone { width: 26px; height: 44px; border: 3px solid #10201C; border-radius: 6px; flex: none; position: relative; }
+.phone::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 3px; background: #10201C; border-radius: 2px; }
+.store .k { font-size: 22px; font-weight: 600; letter-spacing: 0.1em; color: #4F5A55; }
+.store .v { font-size: 38px; font-weight: 600; line-height: 1.1; }
+</style></head>
+<body>
+
+<section class="page light">
+  <p class="eyebrow">Deckbuilding</p>
+  <h2>Build your deck</h2>
+
+  <p class="warn"><i></i>Deckbuilding options: on your investigator card</p>
+  <div class="inv"><img src="img/roland-back.jpg" alt="Roland Banks investigator card back"><div class="ring"></div></div>
+  <div class="rule">
+    <p class="strong">Your 30 cards must fit your investigator’s deckbuilding options.</p>
+    <p class="small">Weak neutral cards will be provided if your drafted pool comes up short.</p>
+  </div>
+  <div class="rule rule2">
+    <p class="strong">All drafted cards are level 0.</p>
+    <p class="small">Higher-level cards are purchased with XP after Scenario 1.</p>
+  </div>
+
+  <p class="eq-title">Your deck</p>
+  <div class="eq">
+    <div class="term"><div class="card"><img src="img/sigstr.jpg" alt=""></div><p class="num">1</p><p class="lbl">Signature Strength</p><p class="sub">from your investigator</p></div>
+    <div class="op">+</div>
+    <div class="term"><div class="card"><img src="img/sigweak.jpg" alt=""></div><p class="num">1</p><p class="lbl">Signature Weakness</p><p class="sub">from your investigator</p></div>
+    <div class="op">+</div>
+    <div class="term"><div class="card"><img src="img/basic.jpg" alt=""></div><p class="num">1</p><p class="lbl">Basic Weakness</p><p class="sub">of 3 drafted</p></div>
+    <div class="op">+</div>
+    <div class="term"><div class="card stack"><img src="img/player.jpg" alt=""><span class="badge">×30</span></div><p class="num">30</p><p class="lbl">Player Cards</p><p class="sub">of 45 drafted</p></div>
+  </div>
+  <div class="total"><span class="eqs">=</span><span class="big">33</span><span class="what">card deck<sup>*</sup></span></div>
+  <p class="foot"><b>* Some investigators have extra signature Strengths/Weaknesses:</b> Sefina Rousseau, Stella Clark, Mark Harrigan, and Lola Hayes. Check your investigator card. Lola Hayes’s Deck Size is 35.</p>
+</section>
+
+<section class="page dark">
+  <p class="eyebrow">Play</p>
+  <h2>Core Set (2026)</h2>
+  <p class="subt">(Brethren of Ash)</p>
+
+  <div class="easy">
+    <p class="v">Difficulty: <b>Easy</b></p>
+  </div>
+
+  <div class="lane">
+    <div class="stage"><p class="t">SCENARIO 1</p><p class="s">Spreading Flames</p></div>
+    <div class="tri"></div>
+    <div class="stage"><p class="t">SCENARIO 2</p><p class="s">Smoke and Mirrors</p></div>
+    <div class="tri"></div>
+    <div class="stage skip"><p class="t">SCORE</p></div>
+  </div>
+
+  <p class="note">Every team plays the same two scenarios at its own table. Scenario 3 is skipped to save time.</p>
+
+  <div class="app">
+    <p class="h">At least 1 player records your campaign in the <b>Arkham Cards</b> app.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id1424000351"><span class="phone"></span><div><p class="k">IPHONE / IPAD</p><p class="v">App Store</p></div></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.arkhamcards"><span class="phone"></span><div><p class="k">ANDROID</p><p class="v">Google Play</p></div></a>
+    </div>
+  </div>
+</section>
+
+</body></html>
